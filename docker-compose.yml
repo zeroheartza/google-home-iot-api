@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: google-home-iot-api
+    container_name: google-home-iot-api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Only this computer can reach the API. For phones/ESP32 on the LAN use "8000:8000".
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Google login (token.json is refreshed by the app, so it must be writable)
+      - ./credentials:/app/credentials
+      # last_reply.mp3
+      - ./data:/app/data

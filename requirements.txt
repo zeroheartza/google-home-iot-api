@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+gassist-text
+google-auth-oauthlib
+
+# tests
+pytest
+httpx
